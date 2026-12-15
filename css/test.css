@@ -1,0 +1,429 @@
+/* --- การตั้งค่าพื้นฐาน --- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    }
+
+    /* --- กล่องหลักที่ครอบทุกอย่าง --- */
+.main-container {
+    display: flex;
+    flex-direction: column; /* จัดเรียงองค์ประกอบในแนวตั้ง */
+    min-height: 100vh;
+    background-color: black; /* พื้นหลังสีดำตามรูป */
+    color: white;
+    font-family: sans-serif;
+}
+
+.desktop-content {
+    /* ส่วนนี้จะซ่อนบนมือถือ และแสดงบนเดสก์ท็อป */
+    display: none; /* ซ่อนบนมือถือเป็นค่าเริ่มต้น */
+    width: 100%;
+    /* เพิ่มสไตล์สำหรับรูปภาพ Desktop ที่เป็นขาวดำ */
+    background-image: url('your-desktop-image-bw.jpg'); /* สมมติว่าเป็น background image */
+    background-size: cover;
+    background-position: center;
+    height: 300px; /* หรือความสูงที่เหมาะสม */
+}
+
+.mobile-event-section {
+    display: flex;
+    flex-direction: column; /* บนมือถือจัดเรียงแนวตั้ง */
+    align-items: flex-start; /* จัดชิดซ้าย */
+    padding: 20px; /* เพิ่ม padding รอบๆ */
+}
+
+.event-text {
+    font-size: 2em; /* ขนาดตัวอักษร "EVENT IN WebContractor" */
+    font-weight: bold;
+    margin-bottom: 20px; /* ระยะห่างด้านล่างของข้อความ */
+}
+
+.event-images {
+    display: flex;
+    flex-direction: column; /* รูปภาพอีเวนต์เรียงกันลงมา */
+    gap: 20px; /* ระยะห่างระหว่างรูปภาพ */
+    width: 100%; /* ให้คอนเทนเนอร์รูปภาพเต็มความกว้าง */
+}
+
+.event-images img {
+    width: 100%; /* รูปภาพเต็มความกว้างของคอนเทนเนอร์ */
+    max-width: 400px; /* จำกัดความกว้างสูงสุด (ปรับได้ตามต้องการ) */
+    height: auto;
+    object-fit: contain; /* ปรับให้รูปภาพแสดงผลครบ ไม่ถูกตัด */
+}
+
+.footer-section {
+    text-align: center;
+    padding: 20px;
+    margin-top: auto; /* ดัน Footer ลงไปด้านล่างสุด */
+    border-top: 1px solid gray; /* เส้นคั่นด้านบน */
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+}
+
+/* --- รูปภาพด้านบน --- */
+.hero-image {
+    width: 100%;
+    height: 50vh; /* ให้ความสูงเป็น 50% ของความสูงหน้าจอ */
+    
+/* 2. แก้ไข path รูปภาพ จาก 'img/...' เป็น '../img/...' */
+    background-image: url('../img/Rectangle_5.png'); 
+
+    background-size: cover;
+    background-position: center;
+
+/* === เพิ่ม 3 บรรทัดนี้เพื่อจัดกลาง === */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- ส่วนเนื้อหาตรงกลาง --- */
+.content-section {
+    background-color: #000000;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.content-section h2 {
+    font-family: Anton, sans-serif;
+    font-size: 2.8rem; /* ขนาดตัวอักษรของหัวข้อ */
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.content-section p {
+    font-size: 1rem;
+    max-width: 800px; /* จำกัดความกว้างของข้อความให้อ่านง่าย */
+    margin: 0 auto; /* จัดให้อยู่กลาง */
+    opacity: 0.9; /* ลดความสว่างของตัวอักษรเล็กน้อย */
+    text-align: left;
+}
+        
+/* --- ส่วนแกลเลอรีรูปภาพด้านล่าง --- */
+.gallery-section {
+    display: flex;
+    gap: 3px;
+    width: 98%;
+
+    /* จัดให้อยู่ตรงกลางแนวนอน */
+    margin-left: auto;
+    margin-right: auto;
+
+    /* ทำให้การคำนวณความกว้างง่ายขึ้น */
+    box-sizing: border-box;
+}
+
+.gallery-section img {
+    width: 50%; /* แบ่งความกว้างคนละครึ่ง */
+    height: auto;
+    display: block; /* ลบช่องว่างใต้รูปภาพ */
+}
+
+/* ========== สไตล์สำหรับส่วน EVENT IN WebContractor ========== */
+
+.event-section {
+    background-color: #000000;
+    padding: 80px 20px;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden; /* ป้องกันการเลื่อนแนวนอนที่ไม่ต้องการ */
+}
+
+.event-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.event-title h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    white-space: nowrap; /* ป้องกันข้อความตกบรรทัด */
+    font-family: 'Anton', sans-serif;
+}
+
+.button-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.btn-careers {
+    border: 1px solid #ffffff;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 12px 28px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.btn-careers:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.page-footer {
+    max-width: 1200px;
+    margin: 80px auto 0 auto;
+    padding: 0 20px;
+}
+
+.page-footer hr {
+    border: none;
+    height: 0.01rem;
+    background-color: #ffffff;
+}
+
+.page-footer p {
+    color: #ffffff;
+    font-size: 0.6rem;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.hero-image h2{
+    display: none;
+}
+
+/* .event-mobile {
+    display: none;
+} */
+
+
+/* 1. ตัวครอบสไลด์ (Desktop) */
+.swiper.mySwiper {
+    width: 60%;
+    max-width: 700px; /* <<< เพิ่ม: จำกัดความกว้างสูงสุดของ Swiper */
+    height: auto;
+    overflow: hidden;
+}
+
+/* 2. รูปภาพในสไลด์ */
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #000;
+    
+    /* ทำให้รูปภาพเต็มความกว้างของสไลด์ */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 250px; /* <<< เพิ่ม: กำหนดความสูงสูงสุดของรูป (ปรับได้) */
+    object-fit: contain; /* <<< เปลี่ยน: 'contain' จะทำให้รูปไม่ถูกตัด, 'cover' รูปจะเต็มพื้นที่แต่บางส่วนอาจถูกตัด */
+}
+
+/* 3. ปุ่มลูกศร (ซ้าย/ขวา) */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #ffffff; /* สีลูกศร */
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; /* ทำให้กลม */
+}
+/* 4. ปรับขนาดลูกศรข้างใน */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 1rem; /* ขนาดไอคอนลูกศร */
+    font-weight: bold;
+    color: #ffffff; /* สีลูกศร */
+}
+
+/* --- การปรับหน้าจอสำหรับมือถือ (Responsive) --- */
+@media (max-width: 992px) {
+    .event-container {
+        flex-direction: column; /* เปลี่ยนเป็นแนวตั้ง */
+        text-align: center;
+        align-items: none;
+    }
+}
+
+/* === โค้ดสำหรับหน้าจอมือถือ === */
+@media (max-width: 768px) {
+
+    /* 1. ปรับความสูง Hero และลด Padding */
+    .hero-image {
+        height: 40vh; 
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 2rem;
+        box-sizing: border-box; 
+    }
+
+    .hero-image h2{
+    font-family: Anton, sans-serif; /* (ใช้ฟอนต์เดียวกับ h2 ใน content-section) */
+    font-size: 2.5rem;
+    display: flex;
+    justify-self: flex-end;
+    margin: 0;
+    line-height: 1.1;
+    padding: 0;       /* ลบ padding ออก (ถ้ามี) */
+    }
+
+    .content-section {
+        padding: 4rem 2rem; /* 40px 20px */
+    }
+
+    /* 2. ลดขนาด Font และลบ max-width */
+    .content-section h2 {
+        font-size: 2.2rem; /* ลดจาก 2.5rem */
+    }
+
+    .content-section p {
+        max-width: 100%; /* สำคัญ: ลบ max-width: 800px */
+        font-size: 1rem; /* ลดจาก 1.1rem */
+        margin-bottom: 3rem; /* 30px */
+    }
+
+    /* 3. ปรับ Event Container (ที่ Stack แล้ว) */
+    .event-container {
+        margin-top: 1rem;
+        gap: 0;
+    }
+
+    /* สำคัญ: รีเซ็ต flex-basis ให้เต็มจอ */
+    .event-text,
+    .event-image {
+        flex-basis: 100%; 
+    }
+
+    .event-text {
+        margin-bottom: 3rem; /* เพิ่มช่องว่างระหว่างข้อความกับรูป */
+    }
+
+    .event-text h3 {
+        font-size: 1.8rem; /* ลดจาก 2rem */
+    }
+
+    .event-text p {
+        font-size: 1rem; /* ลดจาก 1.1rem */
+    }
+
+    /* 4. ลดขนาดรูปใน Slider */
+
+    /* 5. ปรับ Footer */
+    .page-footer {
+        margin-top: 6rem; /* 60px */
+        /* padding: 0 2rem 2rem 2rem;  */
+    }
+
+    .page-footer p {
+        text-align: center; /* จัดกลาง */
+        font-size: 0.8rem; /* (0.6rem เดิมเล็กเกินไป) */
+        margin-top: 2rem; /* 20px */
+    }
+    .content-section h2{
+        display: none;
+    }
+    .gallery-section {
+        flex-direction: column;
+        margin-top: -4rem;      /* 2. ลดการซ้อนทับลง (ถ้า -80px เยอะไป) */
+    }
+    .gallery-section img {
+        width: 100%; /* 3. ทำให้รูปเต็มความกว้าง */
+        filter: grayscale(100%); /* ทำให้รูปภาพเป็นขาว-ดำ 100% */
+    }
+    .btn-careers {
+        display: none;
+    }
+    /* .event-title{
+        display: none;
+    } */
+
+    .event-title {
+        text-align: center; /* <<< 1. เปลี่ยนจาก 'left' เป็น 'center' */
+        width: 100%;      
+        order: 2;         /* <<< 2. (สำคัญ) สั่งให้ไปอยู่ล่างสุด */
+    }
+    .event-title h2 {
+        font-family: Anton, sans-serif;
+        font-size: 1.5rem; 
+        color: #ffffff;
+        margin: 0;
+        line-height: 1.1;
+        display: block;
+    }
+    .desktop-content {
+        display: block; /* แสดงส่วน Desktop */
+    }
+
+    .mobile-event-section {
+        flex-direction: row; /* บนเดสก์ท็อปจัดเรียงแนวนอน */
+        justify-content: flex-start; /* ชิดซ้าย */
+        align-items: center; /* จัดกึ่งกลางแนวตั้ง */
+        padding: 40px;
+        gap: 50px; /* ระยะห่างระหว่างข้อความกับรูปภาพ */
+    }
+
+    .event-text {
+        flex-shrink: 0; /* ไม่ให้ข้อความหดตัว */
+        width: 300px; /* กำหนดความกว้างเฉพาะสำหรับข้อความ */
+        text-align: right; /* จัดชิดขวาสำหรับข้อความ */
+    }
+
+    .event-images {
+        flex-direction: row; /* รูปภาพอีเวนต์เรียงกันแนวนอน */
+        flex-wrap: wrap; /* ถ้ากว้างไม่พอให้ขึ้นบรรทัดใหม่ */
+        gap: 20px;
+        justify-content: flex-start; /* จัดชิดซ้าย */
+    }
+
+    .event-images img {
+        width: calc(50% - 10px); /* 2 รูปภาพต่อแถว (หัก gap) */
+        max-width: none; /* ยกเลิก max-width บน desktop */
+    }
+
+    /* --- CSS สำหรับ Swiper บนมือถือ --- */
+
+    /* 1. จัดเรียง .event-container ใหม่ (สำคัญ) */
+    .event-container {
+        flex-direction: column; /* <<< สั่งให้เรียงแนวตั้ง */
+        gap: 2rem;
+    }
+
+    /* 2. ปรับข้อความ "EVENT IN WebContractor" */
+    .event-title {
+        width: 100%; /* กว้างเต็ม */
+        text-align: center; /* จัดกลาง */
+    }
+
+    /* 3. ปรับขนาดตัวสไลด์บนมือถือ */
+    .swiper.mySwiper {
+        width: 100%; /* <<< ให้กว้างเต็มจอ */
+    }
+    
+    .swiper-slide img { /* <<< เพิ่ม img ตรงนี้ */
+        max-height: 300px; /* <<< กำหนดความสูงสูงสุดของรูปบนมือถือ (ปรับได้) */
+        object-fit: contain; /* หรือ cover */
+    }
+
+    /* 4. ปรับขนาดรูปในสไลด์มือถือ */
+    .swiper-slide {
+        /* เราจะใช้ค่า `width` จาก JS แทน */
+        /* แต่ถ้าคุณอยากให้มันคงที่ ก็กำหนดที่นี่ได้ */
+    }
+
+    /* 5. ซ่อนปุ่มลูกศรบนมือถือ (เพราะจะใช้นิ้วปัด) */
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none;
+    }
+}

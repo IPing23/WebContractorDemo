@@ -1,0 +1,387 @@
+/* backend/css/admin_style_new.css (Modern Glassmorphism with Emoji) */
+
+/* --- 1. Global & Fonts --- */
+:root {
+    /* Updated Color Palette */
+    --primary-color: #6366f1; /* Indigo 500 - เน้นสีม่วงอมฟ้า */
+    --accent-color: #38bdf8;  /* Sky 400 - สีฟ้าสดใสสำหรับ hover */
+    --dark-bg: #1e293b;       /* Slate 800 - พื้นหลังหลัก */
+    --glass-bg: rgba(30, 41, 59, 0.7); /* Slate 800 @ 70% */
+    --header-glass-bg: rgba(15, 23, 42, 0.6); /* Slate 900 @ 60% */
+    --card-glass-bg: rgba(30, 41, 59, 0.8); /* Slate 800 @ 80% */
+
+    --border-color: rgba(255, 255, 255, 0.1); /* ขอบโปร่งแสง */
+    --text-primary: #e2e8f0;  /* Slate 200 - สีข้อความหลัก (ขาวหม่น) */
+    --text-secondary: #94a3b8; /* Slate 400 - สีข้อความรอง (เทา) */
+    --text-active: #fff;     /* สีข้อความเมื่อ Active */
+    --input-bg: rgba(0, 0, 0, 0.2); /* พื้นหลัง input */
+
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4); /* เงาเข้มขึ้น */
+    --hover-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); /* เงาตอน hover */
+}
+
+html { box-sizing: border-box; }
+*, *:before, *:after { box-sizing: inherit; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    background-color: var(--dark-bg); /* ให้มีสีพื้นหลังรองรับ */
+    overflow: hidden; 
+    line-height: 1.6;
+}
+
+/* --- 2. Aurora Background --- */
+.background-aurora {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -2; /* อยู่ใต้ทุกอย่าง */
+    background: 
+        radial-gradient(ellipse at 70% 30%, var(--accent-color) 0%, transparent 40%),
+        radial-gradient(ellipse at 30% 70%, var(--primary-color) 0%, transparent 40%);
+    opacity: 0.4; /* เพิ่มความโปร่งแสงอีกนิด */
+    filter: blur(120px); /* เบลอมากขึ้น */
+    transform: scale(1.1); /* ขยายเล็กน้อยเพื่อครอบคลุมขอบ */
+    animation: aurora-flow 20s infinite alternate ease-in-out; /* เพิ่ม animation */
+}
+
+@keyframes aurora-flow {
+    from {
+        transform: scale(1.1) rotate(0deg);
+        background-position: 0% 0%;
+    }
+    to {
+        transform: scale(1.1) rotate(5deg);
+        background-position: 100% 100%;
+    }
+}
+
+
+/* --- 3. Sidebar (เมนู "กระจก" ด้านซ้าย) --- */
+.sidebar {
+    width: 260px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px); /* เบลอมากขึ้น */
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid var(--border-color);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    box-shadow: var(--shadow);
+}
+.sidebar-header {
+    padding: 28px 20px; /* เพิ่ม padding */
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar-header a {
+    color: var(--text-active); /* สีขาว */
+    font-size: 1.4em; /* ใหญ่ขึ้น */
+    font-weight: 700; /* หนาขึ้น */
+    text-decoration: none;
+    letter-spacing: 1.5px; /* เพิ่มระยะห่างตัวอักษร */
+    text-shadow: 0 0 8px rgba(255,255,255,0.2); /* เพิ่มเงาตัวหนังสือ */
+}
+.sidebar-nav ul {
+    list-style: none;
+    padding: 15px 10px; /* เพิ่ม padding */
+    margin: 0;
+}
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px; /* เพิ่ม padding */
+    margin: 6px 0; /* เพิ่ม margin */
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px; /* ขอบโค้งขึ้น */
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden; /* ซ่อน background ที่เกิน */
+}
+/* Hover Effect ที่น่าสนใจ */
+.sidebar-nav li a:hover {
+    color: var(--text-active);
+    transform: translateX(5px); /* เลื่อนไปทางขวาเล็กน้อย */
+    background: rgba(255, 255, 255, 0.08); /* พื้นหลังจางๆ */
+}
+/* Active State */
+.sidebar-nav li a.active {
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 18px 0 rgba(99, 102, 241, 0.4);
+    transform: translateX(0); /* ยกเลิก transform ตอน active */
+}
+.sidebar-nav li a span { /* สำหรับข้อความเมนู */
+    margin-left: 10px;
+}
+.sidebar-nav li a::before { /* สำหรับ Emoji */
+    margin-right: 12px;
+    width: 24px; /* กำหนดขนาดเพื่อจัดตำแหน่ง Emoji */
+    text-align: center;
+    font-size: 1.2em; /* ทำให้ Emoji ใหญ่ขึ้น */
+    line-height: 1; /* จัดแนวกึ่งกลาง */
+    display: inline-block;
+}
+/* Override default emoji styling if needed */
+.sidebar-nav li a span {
+    display: inline-block;
+}
+
+/* --- 4. Main Content --- */
+.main-content {
+    margin-left: 260px; 
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    padding-top: 0; /* แก้ไข: ไม่ให้มี padding ด้านบนซ้ำซ้อนกับ header */
+}
+
+/* --- 5. Header --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px; /* เพิ่ม padding */
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    
+    background: var(--header-glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+.header-title {
+    font-size: 1.8em; /* ใหญ่ขึ้น */
+    font-weight: 700;
+    color: var(--text-primary);
+    text-shadow: 0 0 5px rgba(255,255,255,0.1);
+}
+.header-user {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.header-user .fa-user-circle {
+    font-size: 1.6em; /* ใหญ่ขึ้น */
+    color: var(--text-secondary);
+    margin-right: 10px;
+}
+.header-user a {
+    color: #f87171;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 20px; /* เพิ่มระยะห่าง */
+    transition: color 0.2s;
+}
+.header-user a:hover {
+    color: #fca5a5;
+}
+.mobile-menu-toggle {
+    display: none;
+    font-size: 1.6em; /* ใหญ่ขึ้น */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+/* --- 6. Content Wrapper --- */
+.content-wrapper {
+    padding: 30px; /* เพิ่ม padding */
+    flex-grow: 1;
+}
+
+/* --- 7. Form & List Cards (การ์ดกระจก) --- */
+h2 {
+    font-size: 1.6em; /* ใหญ่ขึ้น */
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px; /* เพิ่ม padding */
+    margin-top: 0;
+    margin-bottom: 25px; /* เพิ่ม margin-bottom */
+}
+.welcome-card {
+    background: var(--card-glass-bg);
+    backdrop-filter: blur(15px); /* เบลอมากขึ้น */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    padding: 40px; /* เพิ่ม padding */
+    border-radius: 15px; /* โค้งมากขึ้น */
+    text-align: center;
+    box-shadow: var(--shadow);
+    max-width: 600px;
+    margin: 50px auto; /* จัดกึ่งกลาง */
+}
+.welcome-card h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 15px;
+    font-size: 2em;
+    color: var(--text-active);
+}
+.welcome-card p {
+    color: var(--text-secondary);
+    font-size: 1.2em;
+}
+
+.form-card, .list-card {
+    background: var(--card-glass-bg);
+    backdrop-filter: blur(15px); /* เบลอมากขึ้น */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    padding: 30px; /* เพิ่ม padding */
+    border-radius: 15px; /* โค้งมากขึ้น */
+    box-shadow: var(--shadow);
+    margin-bottom: 30px; /* เพิ่ม margin */
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-secondary); }
+.form-group input[type="text"], .form-group input[type="file"] {
+    width: 100%;
+    padding: 12px 15px; /* เพิ่ม padding */
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* โค้งมากขึ้น */
+    background: var(--input-bg);
+    color: var(--text-primary);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.form-group input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3); /* เงาชัดขึ้น */
+    background-color: rgba(0, 0, 0, 0.3); /* เข้มขึ้นตอน focus */
+    outline: none;
+}
+.form-group small { color: var(--text-secondary); font-size: 0.9em; margin-top: 5px; display: block;}
+
+/* Buttons */
+button, .btn-cancel, .btn-edit, .btn-delete {
+    padding: 12px 20px; /* เพิ่ม padding */
+    border: none;
+    border-radius: 8px; /* โค้งมากขึ้น */
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1.05em; /* ใหญ่ขึ้นเล็กน้อย */
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+button:hover, .btn-cancel:hover, .btn-edit:hover, .btn-delete:hover {
+    transform: translateY(-3px); /* ลอยสูงขึ้น */
+    box-shadow: var(--hover-shadow); /* ใช้ hover shadow */
+}
+.btn-add { background-color: #22c55e; } /* Emerald 500 */
+.btn-save { background-color: var(--primary-color); } 
+.btn-cancel { background-color: #64748b; } /* Slate 500 */
+.btn-edit { background-color: #f97316; padding: 7px 12px; font-size: 0.9em; } /* Orange 500 */
+.btn-delete { background-color: #ef4444; padding: 7px 12px; font-size: 0.9em; } /* Red 500 */
+
+/* Table */
+.list-card table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+.list-card th, .list-card td {
+    border: 1px solid var(--border-color);
+    padding: 15px 18px; /* เพิ่ม padding */
+    text-align: left;
+    vertical-align: middle;
+}
+.list-card th {
+    background-color: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.8px; /* เพิ่มระยะห่างตัวอักษร */
+    color: var(--text-secondary);
+}
+.list-card tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.1); /* พื้นหลังแถบสลับสี */
+}
+.list-card td img {
+    max-width: 150px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    opacity: 0.9;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.list-card td img:hover {
+    opacity: 1;
+    transform: scale(1.02); /* ขยายเล็กน้อย */
+}
+.list-card td:last-child { width: 180px; text-align: center; } /* เพิ่มความกว้าง */
+
+/* --- 8. Mobile Responsiveness --- */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px); /* เบลอมากขึ้น */
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 99;
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: var(--shadow); /* เพิ่มเงาตอนเปิด */
+    }
+    .main-content {
+        margin-left: 0; 
+    }
+    .mobile-menu-toggle {
+        display: block; 
+    }
+    .main-header {
+        padding-left: 15px;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+    body.sidebar-open .sidebar-overlay {
+        display: block;
+    }
+    .header-title {
+        font-size: 1.3em; /* เล็กลงสำหรับมือถือ */
+    }
+    .header-user {
+        font-size: 0.9em;
+    }
+    .header-user .fa-user-circle {
+        font-size: 1.3em;
+    }
+    .header-user span {
+        display: none; /* ซ่อนชื่อ Admin ในมือถือ */
+    }
+    .welcome-card {
+        margin: 20px auto;
+        padding: 30px;
+    }
+}
+
+

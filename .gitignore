@@ -1,0 +1,38 @@
+# Local environment settings and credentials
+.env
+.env.*
+!.env.example
+*.local.php
+
+# Installed dependencies
+/vendor/
+/node_modules/
+
+# Runtime and generated files
+/logs/
+/cache/
+/tmp/
+/temp/
+*.log
+*.cache
+
+# Local database files and backup exports
+*.sql
+!database/schema.sql
+!database/migrations/*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.dump
+*.sql.gz
+/backups/
+/db-backups/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+.idea/

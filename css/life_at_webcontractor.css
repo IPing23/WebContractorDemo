@@ -1,0 +1,199 @@
+/* --- การตั้งค่าพื้นฐาน --- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    }
+
+    /* --- กล่องหลักที่ครอบทุกอย่าง --- */
+.main-container {
+    width: 100%;
+    max-width: 1200px; /* ปรับขนาดความกว้างสูงสุดตามต้องการ */
+    margin: 0 auto; /* จัดให้อยู่ตรงกลาง */
+}
+
+/* --- รูปภาพด้านบน --- */
+.hero-image {
+    width: 100%;
+    height: 50vh; /* ให้ความสูงเป็น 50% ของความสูงหน้าจอ */
+    
+/* 2. แก้ไข path รูปภาพ จาก 'img/...' เป็น '../img/...' */
+    background-image: url('../img/Rectangle_5.png'); 
+
+    background-size: cover;
+    background-position: center;
+
+/* === เพิ่ม 3 บรรทัดนี้เพื่อจัดกลาง === */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- ส่วนเนื้อหาตรงกลาง --- */
+.content-section {
+    background-color: #000000;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.content-section h2 {
+    font-family: Anton, sans-serif;
+    font-size: 4rem; /* ขนาดตัวอักษรของหัวข้อ */
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.content-section p {
+    font-size: 1.3rem;
+    max-width: 800px; /* จำกัดความกว้างของข้อความให้อ่านง่าย */
+    margin: 0 auto; /* จัดให้อยู่กลาง */
+    opacity: 0.9; /* ลดความสว่างของตัวอักษรเล็กน้อย */
+    text-align: left;
+}
+        
+/* --- ส่วนแกลเลอรีรูปภาพด้านล่าง --- */
+.gallery-section {
+    display: flex;
+    gap: 3px;
+    width: 98%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    margin-top: 50px;
+}
+
+.gallery-section img {
+    width: 50%; /* แบ่งความกว้างคนละครึ่ง */
+    height: auto;
+    display: block; /* ลบช่องว่างใต้รูปภาพ */
+}
+
+/* ========== (ส่วน EVENT IN ที่ไม่ได้ใช้ ถูกลบออกแล้ว) ========== */
+
+.button-container {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.btn-careers {
+    border: 1px solid #ffffff;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 12px 28px;
+    text-decoration: none;
+    font-size: 1.7rem;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.btn-careers:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.page-footer {
+    max-width: 1200px;
+    margin: 80px auto 0 auto;
+    padding: 0 20px;
+}
+
+.page-footer hr {
+    border: none;
+    height: 0.01rem;
+    background-color: #ffffff;
+}
+
+.page-footer p {
+    color: #ffffff;
+    font-size: 0.6rem;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.hero-image h2{
+    display: none;
+}
+
+/* --- การปรับหน้าจอสำหรับมือถือ (Responsive) --- */
+@media (max-width: 992px) {
+    /* (CSS .event-container ที่ไม่ได้ใช้ ถูกลบออกแล้ว) */
+}
+
+/* === โค้ดสำหรับหน้าจอมือถือ === */
+@media (max-width: 768px) {
+
+    /* 1. ปรับความสูง Hero และลด Padding */
+    .hero-image {
+        height: 40vh; 
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 2rem;
+        box-sizing: border-box; 
+    }
+
+    .hero-image h2{
+    font-family: Anton, sans-serif; /* (ใช้ฟอนต์เดียวกับ h2 ใน content-section) */
+    font-size: 2.5rem;
+    display: flex;
+    justify-self: flex-end;
+    margin: 0;
+    line-height: 1.1;
+    padding: 0;       /* ลบ padding ออก (ถ้ามี) */
+    }
+
+    .content-section {
+        padding: 4rem 2rem; /* 40px 20px */
+    }
+
+    /* 2. ลดขนาด Font และลบ max-width */
+    .content-section h2 {
+        font-size: 2.2rem; /* ลดจาก 2.5rem */
+    }
+
+    .content-section p {
+        max-width: 100%; /* สำคัญ: ลบ max-width: 800px */
+        font-size: 1rem; /* ลดจาก 1.1rem */
+        margin-bottom: 3rem; /* 30px */
+    }
+
+    /* 3. (CSS .event-container และ .event-text ที่ไม่ได้ใช้ ถูกลบออกแล้ว) */
+    
+    /* 4. (CSS .slider-track ที่ไม่ได้ใช้ ถูกลบออกแล้ว) */
+
+    /* 5. ปรับ Footer */
+    .page-footer {
+        margin-top: 6rem; /* 60px */
+        /* padding: 0 2rem 2rem 2rem;  */
+    }
+
+    .page-footer p {
+        text-align: center; /* จัดกลาง */
+        font-size: 0.8rem; /* (0.6rem เดิมเล็กเกินไป) */
+        margin-top: 2rem; /* 20px */
+    }
+    .content-section h2{
+        display: none;
+    }
+    .gallery-section {
+        flex-direction: column;
+        margin-top: -4rem;      /* 2. ลดการซ้อนทับลง (ถ้า -80px เยอะไป) */
+    }
+    .gallery-section img {
+        width: 100%; /* 3. ทำให้รูปเต็มความกว้าง */
+        filter: grayscale(100%); /* ทำให้รูปภาพเป็นขาว-ดำ 100% */
+    }
+    .btn-careers {
+        display: none;
+    }
+
+    /* (CSS .event-title, .slider-container, .slider-track, .arrow ที่ไม่ได้ใช้ ถูกลบออกแล้ว) */
+}
+
+@media (max-width: 1024px) {
+    .gallery-section {
+        width: 100%; /* <-- นี่คือส่วนที่คุณขอครับ (ยังคงเก็บไว้) */
+    }
+}

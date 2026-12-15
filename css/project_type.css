@@ -1,0 +1,295 @@
+/* --- การตั้งค่าพื้นฐาน --- */
+body {
+    /* margin: 0; */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    /* max-width: 900px; */
+}
+
+    /* --- กล่องหลักที่ครอบทุกอย่าง --- */
+.main-container {
+    width: 100%;
+    max-width: 1600px; 
+    margin: 0 auto; 
+}
+
+.project-type-container {
+    /* (สำคัญ) เปลี่ยนเป็นแนวตั้งบนมือถือ */
+    flex-direction: column;
+    margin: 2rem;
+}
+
+.project-titled {
+    width: 100%;
+    text-align: center; /* จัดกลางบนมือถือ */
+}
+
+.project-titled h2 {
+    font-size: 4rem;
+    justify-self: flex-end;
+    margin-right: 10rem;
+    margin-top: 5rem;
+    margin-bottom: 0;
+}
+
+.divier {
+    width: 140px;
+    height: 0.01rem;
+    background-color: #ffffff;
+    justify-self: flex-end;
+    margin-right: 10rem;
+    margin-left: auto;  /* <<< เพิ่ม */
+}
+
+/* ========== 2. CSS สำหรับ Section ตารางรูปภาพ (แบบแยก) ========== */
+
+.project-grid-section {
+    background-color: #000;
+    margin-top: 20px;
+}
+
+/* 1. ตัวครอบหลัก (Mobile First: 1 คอลัมน์) */
+.project-flex-container {
+    display: flex;
+    flex-direction: column; /* <<< มือถือ เรียงแนวตั้ง */
+    gap: 0.4rem;
+    /* max-width: 1510px;  */
+    /* margin: 0 auto;      */
+}
+
+/* 2. คอลัมน์ (บนมือถือจะไม่มีผล) */
+.project-column {
+    display: flex;
+    flex-direction: column; /* <<< ให้ item ในคอลัมน์เรียงแนวตั้ง */
+    gap: 0.4rem;
+    width: 100%;
+}
+
+.project-grid {
+    display: grid;
+    width: 100%;
+    max-width: 1510px; 
+    margin: 0 auto;  
+    gap: 0.4rem;
+    /* (ค่าเริ่มต้น) แสดง 1 คอลัมน์สำหรับมือถือ */
+    grid-template-columns: 1fr; 
+}
+
+.project-grid div {
+    /* * เราจะให้มันสูงเท่ากับรูป (aspect-ratio: 1/1)
+     * และจัดข้อความให้อยู่ล่างซ้าย
+     */
+    aspect-ratio: 1 / 1;
+    background-color: #000; /* สีพื้นหลัง (ถ้าต้องการ) */
+    color: #fff;
+    box-sizing: border-box; /* ทำให้ padding ไม่ล้น */
+    
+    /* จัดข้อความให้อยู่ล่างซ้าย (ตามรูป) */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* ดันไปล่างสุด */
+    align-items: flex-start;   /* ชิดซ้าย */
+}
+
+.project-grid div h2 {
+    font-family: Anton, sans-serif; /* (ใช้ฟอนต์ Anton) */
+    font-size: 1.5rem; /* (ปรับขนาดได้) */
+    color: #fff;
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* 2.3 ตกแต่งรูปภาพ */
+.project-grid img {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;  
+    object-fit: cover;
+    aspect-ratio: 1 / 1; /* (แนะนำ) ทำให้รูปเป็นสี่เหลี่ยมจัตุรัส */
+    /* position: absolute; */
+}
+
+/* ========== (CSS ใหม่) สำหรับกล่องที่มีข้อความทับรูป ========== */
+
+
+/* 2.1 กฎสำหรับ "กล่องหุ้ม" (ที่เราเพิ่งสร้าง .grid-item-wrapper) */
+.project-grid .grid-item-wrapper {
+    position: relative; /* (สำคัญ) เป็น "จุดอ้างอิง" ให้ข้อความลอย */
+    aspect-ratio: 1 / 1; /* (สำคัญ) ทำให้ขนาดจัตุรัสเท่ารูปอื่น */
+    overflow: hidden; /* กันข้อความล้น */
+}
+
+.project-grid .grid-item-wrapper.tall {
+    aspect-ratio: 1 / 1.5; /* <<< 3.2. อัตราส่วน 1:1.5 สำหรับอันที่สูง */
+}
+
+/* 2.2 กฎสำหรับ "รูปภาพ" ที่อยู่ "ข้างใน" กล่องหุ้ม */
+.project-grid .grid-item-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ให้รูปเต็มกล่อง */
+}
+
+/* 2.3 กฎสำหรับ "ข้อความ" (h2) ที่อยู่ "ข้างใน" กล่องหุ้ม */
+.project-grid .grid-item-wrapper h2 {
+    /* (สำคัญ) สั่งให้ลอยทับ */
+    position: absolute; 
+    bottom: 0;
+    left: 0;
+    z-index: 2; 
+    
+    font-family: Anton, sans-serif; 
+    font-size: 1rem;
+    color: #ffffff;
+
+    margin: 0;
+    padding: 1rem;
+    line-height: 1.1;
+    
+    text-shadow: 0px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ========== (ปรับแก้) กฎสำหรับ "รูปภาพเดี่ยว" ========== */
+/* * เราต้องแก้กฎเดิมของ .project-grid img
+ * ให้เป็น .project-grid > img 
+ * (หมายถึง img ที่เป็น "ลูกโดยตรง" เท่านั้น)
+ * เพื่อไม่ให้มันทับซ้อนกับกฎ .project-grid .grid-item-wrapper img
+ */
+.project-grid > img {
+    width: 100%;
+    height: 100%;  
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+}
+
+.grid-item-wrapper {
+    position: relative; 
+    /* aspect-ratio: 1 / 1;  */
+    overflow: hidden;
+}
+
+.grid-item-wrapper img{
+    width: 100%;
+    height: 100%;
+}
+
+.grid-item-wrapper h2 {
+    position: absolute; 
+    bottom: 0;
+    left: 0;
+    z-index: 2; 
+    font-family: Anton, sans-serif; 
+    font-size: 1rem; 
+    color: #ffffff;
+    margin: 0;
+    padding: 1rem; 
+    line-height: 1.1;
+    text-shadow: 0px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.page-footer {
+    max-width: 1200px;
+    margin: 80px auto 0 auto;
+    padding: 0 20px;
+}
+
+.page-footer hr {
+    border: none;
+    height: 0.01rem;
+    background-color: #ffffff;
+}
+
+.page-footer p {
+    color: #ffffff;
+    font-size: 0.6rem;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.project-column a img {
+    /* คุณสมบัติพื้นฐานของรูปภาพ */
+    display: block; /* สำคัญ: ทำให้ img เป็น block-level element */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ทำให้รูปภาพเต็มพื้นที่โดยไม่ผิดสัดส่วน */
+    transition: transform 0.3s ease; /* ทำให้การเปลี่ยนแปลงราบรื่น 0.3 วินาที */
+    transform-origin: center center; /* จุดศูนย์กลางการขยาย */
+}
+
+/* 1. ย้าย transition ไปไว้ที่ตัวกล่องหุ้ม (wrapper) แทน */
+.project-column a .grid-item-wrapper {
+    transition: transform 0.3s ease;
+    transform-origin: center center;
+    display: block; /* เพิ่ม display: block ให้ transition ทำงานได้ */
+}
+
+/* 2. สั่งให้ hover ขยาย 'ทั้งกล่อง' (wrapper) ไม่ใช่แค่ 'img' */
+.project-column a:hover .grid-item-wrapper {
+    transform: scale(1.05); 
+}
+
+@media (min-width: 769px) {
+    
+    .project-grid {
+        /* เปลี่ยนเป็น 3 คอลัมน์ */
+        grid-template-columns: repeat(3, 1fr);
+        align-items: start;
+    }
+    .project-grid .grid-item-wrapper:nth-child(3n-1) {
+
+        /* เปลี่ยนอัตราส่วนให้ "ยาวขึ้น" (สูงขึ้น) */
+        aspect-ratio: 1 / 1.5; 
+
+        /* (รูปเดิมคือ 1/1, เราเปลี่ยนเป็น 1/1.5) */
+        /* (ถ้าอยากให้ยาวกว่านี้อีก ก็เพิ่มเลข เช่น 1 / 2) */
+    }
+    /* 5.1 สั่งให้ 3 คอลัมน์เรียงแนวนอน */
+    .project-flex-container {
+        flex-direction: row;
+    }
+
+    /* 5.2 แบ่งความกว้างให้ 3 คอลัมน์ */
+    .project-column {
+        /* (100% / 3) = 33.333% */
+        flex-basis: 33.333%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .project-titled h2 {
+        font-size: 2rem;
+        margin-right: -1rem;
+    }
+    
+    .divier {
+        width: 30%;
+        margin-right: -1rem;
+    }
+
+    .project-column ,.project-flex-container{
+        gap:0.1rem;
+    }
+
+    /* .project-column {
+        padding: 0 1rem;
+    } */
+
+    .page-footer p {
+        text-align: center;
+    }
+
+    .grid-item-wrapper h2 {
+        font-size: 1rem;
+        padding: 1.2rem;
+    }
+    .project-flex-container{
+        gap:0.1rem;
+        padding: 0 1rem;
+    }
+    .page-footer {
+        margin: 40px auto 0 auto;
+    }
+}

@@ -1,0 +1,308 @@
+/* --- Global Reset & Body --- */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #000000;
+}
+a {
+    color: inherit; /* ให้ลิงก์มีสีเดียวกับข้อความปกติ */
+    text-decoration: none; /* ลบเส้นใต้ลิงก์ */
+}
+/* --- Contact Section --- */
+.contact-section {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 60px 40px;
+    margin-top: 4%;
+}
+
+/* --- Containers --- */
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Header (Details + Title) --- */
+.contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; 
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* --- Contact Details (Left Side) --- */
+.contact-details {
+    flex-basis: 50%; 
+    min-width: 300px;
+}
+
+/* --- แก้ไขคลาสนี้ --- */
+.contact-details h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0px;
+
+    /* --- เพิ่ม 3 บรรทัดนี้ --- */
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+}
+
+/* --- เพิ่มคลาสนี้เข้าไปใหม่ทั้งหมด --- */
+.contact-details h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 10%;
+    background-color: #ffffff;
+}
+
+.contact-details p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #e0e0e0; 
+    max-width: 450px;
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.contact-info li i {
+    width: 10px;
+    margin-right: 12px;
+    color: #cccccc;
+}
+
+/* --- สไตล์สำหรับเส้นใต้ li ของอีเมล --- */
+.contact-info li.contact-email {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-bottom: 12px;
+}
+
+.contact-info li.contact-email::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 20%;
+    height: 2px;
+    background-color: #ffffff;
+}
+
+/* --- Contact Title (Right Side) --- */
+.contact-title {
+    flex-basis: 40%;
+    text-align: right;
+    min-width: 200px;
+}
+
+.contact-title h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 5rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin: 0;
+    line-height: 1.1;
+
+    /* --- เพิ่ม/แก้ไขส่วนนี้ --- */
+    position: relative;
+    display: inline-block;
+    padding-bottom: 20px;
+}
+
+/* --- เพิ่มคลาสนี้เข้าไปใหม่ทั้งหมด --- */
+.contact-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    height: 2px;
+    background-color: #ffffff;
+}
+
+/* --- Map --- */
+.map-container {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.map-container iframe {
+    border-radius: 12px;
+    border: 0;
+    width: 100%;
+    height: 450px;
+}
+
+/* --- Footer --- */
+.contact-footer {
+    border-top: 1px solid #333;
+    width: 80%;
+    padding-top: 25px;
+    margin: 20px auto;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 0% 25px ;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* --- Mobile Responsive Styles --- */
+/* เพิ่ม CSS นี้ต่อท้ายไฟล์ CSS เดิมของคุณ */
+
+@media (max-width: 768px) {
+
+    /* --- Contact Section --- */
+    .contact-section {
+        padding: 40px 20px; /* ลด padding ซ้ายขวาสำหรับมือถือ */
+        margin-top: 8%;
+    }
+
+    /* --- Header (Details + Title) --- */
+    .contact-header {
+        flex-direction: column-reverse; /* สลับลำดับ ให้ Title ("CONTACT") อยู่บน */
+        align-items: flex-start; /* จัดทุกอย่างชิดซ้าย */
+        gap: 30px; /* ปรับระยะห่างระหว่าง Title กับ Details */
+        margin-bottom: 30px;
+    }
+
+    /* --- Contact Details (Left Side) --- */
+    .contact-details {
+        flex-basis: 100%; /* ทำให้เต็มความกว้าง */
+        min-width: unset; /* ลบความกว้างขั้นต่ำ */
+    }
+
+    .contact-details p {
+        max-width: 100%; /* ให้ text เต็มความกว้างได้ */
+    }
+
+    /* --- Contact Title (Right Side) --- */
+    .contact-title {
+        flex-basis: 100%; /* ทำให้เต็มความกว้าง */
+        text-align: left; /* จัดข้อความ "CONTACT" ชิดซ้าย */
+        min-width: unset; /* ลบความกว้างขั้นต่ำ */
+    }
+
+    .contact-title h2 {
+        font-size: 3.5rem; /* ลดขนาด font ของ "CONTACT" */
+        letter-spacing: 0.05em; /* ลดระยะห่างตัวอักษรเล็กน้อย (ถ้าต้องการ) */
+    }
+
+    /* --- Map --- */
+    .map-container {
+        margin-bottom: 30px;
+    }
+    
+    .map-container iframe {
+        height: 350px; /* ลดความสูงของแผนที่ */
+    }
+
+    /* --- Footer --- */
+    .contact-footer {
+        width: 90%; /* ขยายความกว้าง footer ให้เกือบเต็ม */
+    }
+
+    .footer-container {
+        text-align: center; /* จัดข้อความ footer ให้อยู่ตรงกลาง */
+        margin: 0 auto 25px;
+    }
+}
+
+
+/* Container สำหรับฟอร์ม */
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    /*background-color: #f0f4f8*/
+}
+
+.contact-form-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px; /* ขอบมน */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 600px;
+}
+
+.contact-form-card h2 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.contact-form-card p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.input-group label span {
+    color: #ffcc00; /* สีดอกจัน */
+    margin-left: 3px;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f1f5f9; /* สีช่องกรอกเทาอ่อนแบบในรูป */
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* ปุ่มส่งข้อมูล */
+.request-btn {
+    width: 100%;
+    background-color: #ffcc00; /* สีเหลืองทอง */
+    color: #000;
+    padding: 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+.request-btn:hover {
+    background-color: #e6b800;
+}

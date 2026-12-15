@@ -1,0 +1,270 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Anton', sans-serif; /* ใช้ฟอนต์ Taviraj หรือฟอนต์อื่นสำหรับเนื้อหา */
+    background-image: url('../img/Event5.png') ; /* สีพื้นหลังหลักของเว็บ */
+   
+   background-position: 80% 100%;
+    
+          /* ทำให้ภาพครอบคลุมทั้งหน้า */
+    
+    background-repeat: no-repeat;      /* ไม่ให้ภาพซ้ำ */
+    
+}
+        /* ======== 2. สไตล์ส่วนหัว ======== */
+        .box-head {
+            padding: 40px 10%;
+            margin-top: 70px;
+        }
+        .head-news p {
+            margin: 0;
+            line-height: 1.4;
+            font-size: 3rem;
+        }
+        
+        
+
+        /* ======== 3. สไตล์ส่วน "ร่างแบบ" ======== */
+        
+        .slider-section {
+            position: relative;
+            width: 90%;
+            margin: 20px auto 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* "หน้าจอ" ของสไลด์ */
+        .slider-wrapper {
+            width: 100%;
+            overflow: hidden; /* !! สำคัญ: ซ่อนสไลด์ที่ล้น */
+        }
+        
+        /* "ราง" ที่บรรจุสไลด์ทั้งหมด */
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out; /* เอฟเฟกต์เลื่อน */
+        }
+        
+        /* "กลุ่มสไลด์" (1 กลุ่ม = 2 รูป) */
+        .slide-group {
+    display: flex; /* เปลี่ยนเป็น flex เพื่อให้จัดวางง่าย */
+    justify-content: center; /* จัดรูปภาพให้อยู่กลาง (ถ้ามีรูปเดียว) */
+    align-items: center; /* จัดแนวตั้งให้อยู่กลาง */
+    width: 100%;
+    flex-shrink: 0;
+    /* border-right: none; <-- ไม่ต้องมีแล้ว */
+}
+.hrbutton {
+    width: 80%;
+    margin: 20px auto;
+    border: none;
+    border-top: 2px solid #ccc;
+    border-radius: 2px;
+}
+.footer-text {
+    color: #ccc;
+    font-size: 0.9rem;
+    margin: 0 10% 25px;
+    
+}
+        /* "กล่อง" ที่ใส่รูป */
+        .slide-item {
+    width: 100%; /* ให้รูปภาพเต็มพื้นที่ของ slide-group */
+    height: 60vh; /* กำหนดความสูงตามที่คุณต้องการ */
+    box-sizing: border-box;
+    /* border-right: none; <-- ไม่ต้องมีแล้ว */
+}
+
+        /* ทำให้รูปภาพเต็มกล่อง */
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-item:nth-child(even) {
+            border-right: none;
+        }
+
+        /* ======== 4. สไตล์ลูกศร และ จุด ======== */
+        .slider-arrow {
+            font-size: 3rem;
+            padding: 0 15px;
+            cursor: pointer;
+            user-select: none;
+            z-index: 10; /* เผื่อไว้ กันโดนบัง */
+        }
+
+        .slider-pagination {
+            text-align: center;
+            padding: 20px 0 40px 0;
+        }
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid #fff;
+            margin: 0 5px;
+            cursor: pointer; /* เพิ่ม cursor */
+            transition: background-color 0.3s; /* เพิ่ม transition */
+        }
+        .dot.active {
+            background-color: #fff;
+        }
+        .description-box{
+          width: 100%;
+          
+        }
+        .description-text{
+font-size: 1.1rem;
+max-width: 1000px;
+margin: 0 auto;
+text-align: left;
+font-family: 'IBM Plex Sans Thai Looped', sans-serif;
+        }
+
+
+.related-projects-section {
+    padding: 100px 40px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.related-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+.related-title {
+    flex: 0 0 auto;
+}
+
+.related-title h2 {
+    font-size: 2.3rem;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.slider-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 800px;
+}
+
+.slider-viewport {
+    overflow: hidden;
+    width: 780px; /* แสดง 4 รูป (4×180 + margin) */
+}
+
+.image-gallery {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.image-gallery img {
+    width: 180px;
+    height: 200px;
+    object-fit: cover;
+    margin-right: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.arrow {
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+    color: #fff;
+    border-radius: 50%;
+    padding: 10px 14px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    transition: background 0.3s;
+}
+
+.arrow:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.arrow.left { left: -50px; }
+.arrow.right { right: -50px; }
+@media (max-width: 768px){
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Anton', sans-serif; /* ใช้ฟอนต์ Taviraj หรือฟอนต์อื่นสำหรับเนื้อหา */
+    background-image: url('../img/BG.NEW.png') ; /* สีพื้นหลังหลักของเว็บ */
+    background: cover;
+    background-position: 70% 70%;
+    color: #e0e0e0; /* สีตัวอักษรหลัก */
+          /* ทำให้ภาพครอบคลุมทั้งหน้า */
+    background-position: center center;/* จัดให้อยู่กลาง */
+          /* ไม่ให้ภาพซ้ำ */
+ 
+
+    
+}
+.slider-section {
+    /* ทำให้สไลด์เต็มความกว้างมือถือ */
+    width: 100%; 
+    margin: 10px auto 0;
+  }
+.slide-item {
+    width: 100%; /* ให้รูปภาพเต็มพื้นที่ของ slide-group */
+    height: 60vh; /* กำหนดความสูงตามที่คุณต้องการ */
+    box-sizing: border-box;
+    /* border-right: none; <-- ไม่ต้องมีแล้ว */
+}
+
+.slide-item {
+    /* [สำคัญมาก] ทำให้รูปภาพเดียวกินพื้นที่เต็มที่ในสไลด์ */
+    width: 100%; 
+    max-width: 90%; /* หรือตามที่คุณต้องการ, ให้มีขอบซ้ายขวาเล็กน้อย */
+    height: 35vh; /* ปรับความสูงสำหรับมือถือ (อาจจะ 35-40vh) */
+    margin: 0 auto; /* จัดกลางรูป */
+  }
+  .slide-item img {
+    /* ทำให้รูปภาพเต็มพื้นที่ของ slide-item */
+    width: 100%;
+    height: 100%;
+     /* [สำคัญ] ใช้ contain เพื่อไม่ให้รูปภาพถูกตัด */
+  }
+  .slide-item:nth-child(even) {
+    /* ไม่จำเป็นต้องใช้เส้นขอบขวาแล้ว */
+    border-right: none;
+  }
+
+  /* (ปรับปรุง) ลดขนาดลูกศรบนมือถือ */
+  .slider-arrow {
+    font-size: 2rem;
+    padding: 0 10px;
+  }
+
+  /* (ปรับปรุง) ปรับขนาดหัวข้อบนมือถือ */
+  .head-news p {
+    font-size: 1.6rem;
+  }
+  
+  .box-head {
+    padding: 30px 10%;
+    margin-top: 70px;
+  }
+
+}

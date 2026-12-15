@@ -1,0 +1,79 @@
+RewriteEngine On
+RewriteBase /WebContractor/
+
+# ==============================
+# 🔒 ป้องกันไฟล์สำคัญ
+# ==============================
+<FilesMatch "(\.htaccess|\.env|\.ini|\.log|\.bak)$">
+Order Allow,Deny
+Deny from all
+</FilesMatch>
+
+# ==============================
+# 🚫 ยกเว้นโฟลเดอร์ admin ไม่ให้ rewrite
+# ==============================
+RewriteCond %{REQUEST_URI} ^/WebContractor/admin/ [NC]
+RewriteRule ^ - [L]
+
+# ==============================
+# ⚙️ ถ้าไฟล์/โฟลเดอร์มีอยู่จริง ให้ใช้ตามปกติ
+# ==============================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ==============================
+# 🏠 หน้า index
+# ==============================
+RewriteRule ^index$ index.php [L]
+RewriteRule ^index/$ index.php [L]
+
+# ==============================
+# 🧱 หน้า service
+# ==============================
+RewriteRule ^eventdetail$ eventdetail.php [L]
+RewriteRule ^eventdetail/$ eventdetail.php [L]
+RewriteRule ^eventdetail/([0-9]+)/?$ eventdetail.php?id=$1 [L,QSA]
+
+# ==============================
+# 📄 หน้า content
+# ==============================
+RewriteRule ^home$ home.php [L]
+RewriteRule ^home/$ home.php [L]
+RewriteRule ^home/([0-9]+)/?$ home.php?id=$1 [L,QSA]
+
+# ==============================
+# 📰 หน้า contentdetail
+# ==============================
+RewriteRule ^newsdetail$ newsdetail.php [L]
+RewriteRule ^newsdetail/$ newsdetail.php [L]
+RewriteRule ^newsdetail/([0-9]+)$ newsdetail.php?id=$1 [L,QSA]
+
+# ==============================
+# 🗞️ หน้า newdetail (เพิ่มใหม่)
+# ==============================
+RewriteRule ^project_detail$ project_detail.php [L]
+RewriteRule ^project_detail/$ project_detail.php [L]
+RewriteRule ^project_detail/([0-9]+)$ project_detail.php?id=$1 [L,QSA]
+
+# ==============================
+# 📁 หน้าอื่น ๆ
+# ==============================
+RewriteRule ^contact$ contact.php [L]
+RewriteRule ^contact/$ contact.php [L]
+
+RewriteRule ^life_at_webcontractor$ life_at_webcontractor.php [L]
+RewriteRule ^life_at_webcontractor/$ life_at_webcontractor.php [L]
+
+RewriteRule ^projects$ projects.php [L]
+RewriteRule ^projects/$ projects.php [L]
+
+RewriteRule ^news$ news.php [L]
+RewriteRule ^news/$ news.php [L]
+
+RewriteRule ^job$ job.php [L]
+RewriteRule ^job/$ job.php [L]
+
+RewriteRule ^aboutus$ aboutus.php [L]
+RewriteRule ^aboutus/$ aboutus.php [L]
+
+

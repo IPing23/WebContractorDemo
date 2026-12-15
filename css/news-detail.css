@@ -1,0 +1,56 @@
+/* css/news-detail.css */
+
+.news-detail-content {
+    max-width: 800px; /* จำกัดความกว้างของเนื้อหาให้อ่านง่าย */
+    margin: 40px auto; /* จัดกลาง */
+    padding: 20px;
+    background: #1a1a1a; 
+    border-radius: 8px;
+    color: #f0f0f0;
+}
+
+.news-detail-content .news-title {
+    text-align: left; 
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.news-detail-content .news-meta {
+    font-size: 1.1em;
+    color: #b0b0b0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+}
+
+.news-main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.news-body {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #dddddd;
+}
+
+.news-body p {
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background-color: #007bff; 
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.back-link:hover {
+    background-color: #0056b3;
+}
