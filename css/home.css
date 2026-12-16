@@ -191,19 +191,32 @@ a {
 
 .latest-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 80px;
-    gap: 8px;
-    height: auto;
-    margin-bottom: 80px;
-    margin-top: 100px;
-    padding: 0 150px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 190px;
+    grid-auto-flow: dense;
+    gap: 14px;
+    max-width: 1440px;
+    margin: 72px auto 80px;
+    padding: 0 32px;
 }
 
 .gallery-item {
+    min-width: 0;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
     position: relative;
+    margin: 0;
+    border-radius: 6px;
+    background: #101716;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.gallery-item.span-2,
+.gallery-item.wide {
+    grid-column: span 2;
+}
+
+.gallery-item.tall {
+    grid-row: span 2;
 }
 
 .gallery-image {
@@ -211,103 +224,38 @@ a {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.45s ease;
 }
 
-/* layout เดิมเฉพาะ desktop */
-.item-one   { grid-column: 1; grid-row: 1 / span 3; }
-.item-two   { grid-column: 2; grid-row: 1 / span 3; }
-.item-Three { grid-column: 3; grid-row: 1 / span 3; }
+.gallery-item:hover .gallery-image {
+    transform: scale(1.04);
+}
 
-.item-Four  { grid-column: 1; grid-row: 4 / span 3; }
-.item-Five  { grid-column: 2; grid-row: 4 / span 4; }
-.item-Six   { grid-column: 3; grid-row: 4 / span 3; }
-
-.item-Seven { grid-column: 1; grid-row: 7 / span 4; }
-.item-Eight { grid-column: 2; grid-row: 8 / span 3; }
-.item-Nine  { grid-column: 3; grid-row: 7 / span 4; }
-
-/* ========================= */
-/* 📱 Responsive Adjustments */
-/* ========================= */
-
-/* แท็บเล็ต (≤ 1024px) */
 @media (max-width: 1024px) {
     .latest-gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 80px;
-    gap: 8px;
-    height: auto;
-    margin-bottom: 30px;
-    margin-top: 100px;
-    padding: 0 150px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 170px;
+        gap: 12px;
+        padding: 0 24px;
+    }
 }
 
-.gallery-item {
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    position: relative;
-}
-
-.gallery-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* layout เดิมเฉพาะ desktop */
-.item-one   { grid-column: 1; grid-row: 1 / span 3; }
-.item-two   { grid-column: 2; grid-row: 1 / span 3; }
-.item-Three { grid-column: 3; grid-row: 1 / span 3; }
-
-.item-Four  { grid-column: 1; grid-row: 4 / span 3; }
-.item-Five  { grid-column: 2; grid-row: 4 / span 4; }
-.item-Six   { grid-column: 3; grid-row: 4 / span 3; }
-
-.item-Seven { grid-column: 1; grid-row: 7 / span 4; }
-.item-Eight { grid-column: 2; grid-row: 8 / span 3; }
-.item-Nine  { grid-column: 3; grid-row: 7 / span 4; }
-}
-
-/* มือถือ (≤ 768px) */
 @media (max-width: 768px) {
     .latest-gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 40px;
-    gap: 4px;
-    height: auto;
-    margin-bottom: 0px;
-    margin-top: 100px;
-    padding: 0 0px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 150px;
+        gap: 10px;
+        margin: 48px auto 56px;
+        padding: 0 18px;
+    }
 }
 
-.gallery-item {
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    position: relative;
-}
-
-.gallery-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.item-one   { grid-column: 1; grid-row: 1 / span 3; }
-.item-two   { grid-column: 2; grid-row: 1 / span 3; }
-.item-Three { grid-column: 3; grid-row: 1 / span 3; }
-
-.item-Four  { grid-column: 1; grid-row: 4 / span 3; }
-.item-Five  { grid-column: 2; grid-row: 4 / span 4; }
-.item-Six   { grid-column: 3; grid-row: 4 / span 3; }
-
-.item-Seven { grid-column: 1; grid-row: 7 / span 4; }
-.item-Eight { grid-column: 2; grid-row: 8 / span 3; }
-.item-Nine  { grid-column: 3; grid-row: 7 / span 4; }
-    
+@media (max-width: 480px) {
+    .latest-gallery-grid {
+        grid-auto-rows: 125px;
+        gap: 8px;
+        padding: 0 12px;
+    }
 }
 
 

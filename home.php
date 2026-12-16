@@ -49,7 +49,7 @@ $gallery_images = $stmt_gallery->get_result();
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/Subtract.png" />
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/home.css?v=2">
   
 </head>
 <body>
@@ -102,13 +102,24 @@ $gallery_images = $stmt_gallery->get_result();
     <section><div class="content"><p>ไม่พบรายละเอียดสำหรับโปรเจกต์นี้</p></div></section>
   <?php endif; ?>
 
-  <section class="latest-gallery-grid">
-    <?php while($img = $gallery_images->fetch_assoc()): ?>
-      <div class="gallery-item <?php echo htmlspecialchars($img['grid_class']); ?>">
-        <img src="<?php echo htmlspecialchars($img['image_path']); ?>" class="gallery-image" alt="<?php echo htmlspecialchars($img['alt_text']); ?>">
-      </div>
-    <?php endwhile; ?>
-  </section>
+  <?php if ($gallery_images->num_rows > 0): ?>
+    <section class="latest-gallery-grid" aria-label="Project gallery">
+      <?php while ($img = $gallery_images->fetch_assoc()): ?>
+        <?php
+          $gallery_layout = preg_split('/\s+/', trim((string)$img['grid_class']));
+          $gallery_layout = array_intersect($gallery_layout ?: [], ['span-2', 'tall', 'wide']);
+        ?>
+        <figure class="gallery-item <?php echo htmlspecialchars(implode(' ', $gallery_layout)); ?>">
+          <img
+            src="<?php echo htmlspecialchars($img['image_path']); ?>"
+            class="gallery-image"
+            alt="<?php echo htmlspecialchars($img['alt_text']); ?>"
+            loading="lazy"
+            decoding="async">
+        </figure>
+      <?php endwhile; ?>
+    </section>
+  <?php endif; ?>
 
   <?php
 if (isset($home_content['video_url']) && !empty($home_content['video_url'])):

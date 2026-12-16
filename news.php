@@ -42,7 +42,7 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>News Section</title>
     <link rel="icon" type="image/png" href="img/Subtract.png" />
-    <link rel="stylesheet" href="css/news.css?v=2">
+    <link rel="stylesheet" href="css/news.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" type="image/png" href="img/Subtract.png" />

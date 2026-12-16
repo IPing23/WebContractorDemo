@@ -203,10 +203,10 @@ body {
 /* ----- Video Responsive Styling (สำหรับหลายวิดีโอ) ----- */
 /* Styles for the video section */
 .video-item-wrapper {
-    margin-bottom: 20px; /* ระยะห่างระหว่างวิดีโอแต่ละอัน */
-    background-color: #1a1a1a; /* หรือสีพื้นหลังที่ต้องการ */
-    border-radius: 8px;
-    overflow: hidden; /* เพื่อให้มุมโค้งของ container แสดงผลถูกต้อง */
+    min-width: 0;
+    background-color: #1a1a1a;
+    border-radius: 3px;
+    overflow: hidden;
 }
 
 .video-responsive {
@@ -249,10 +249,10 @@ body {
     margin: 0;
 }
 
-/* ปรับแต่ง news-grid สำหรับ video โดยเฉพาะ (ถ้าจำเป็น) */
+/* Keep video cards the same size as news and event cards. */
 #content-video.news-grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* ปรับตามขนาดที่ต้องการ */
-    gap: 20px; /* ระยะห่างระหว่างวิดีโอ */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
 /* ----- สไตล์สำหรับลิงก์การ์ด (เพิ่มใหม่) ----- */
@@ -329,13 +329,6 @@ MEDIA QUERIES (สำหรับมือถือ - 2 คอลัมน์ / 
         grid-template-columns: repeat(2, 1fr); /* 2 คอลัมน์ */
         gap: 15px; 
     }
-
-    /* (ข) ▼▼▼ เพิ่มส่วนนี้ ▼▼▼
-       สไตล์เฉพาะสำหรับแท็บวิดีโอ (1 คอลัมน์) */
-    #content-video.news-grid {
-        grid-template-columns: 1fr; /* บังคับให้เป็น 1 คอลัมน์ */
-    }
-
 
     /* 3. Card Content (สำหรับแท็บ 2 คอลัมน์) */
     .card-content {
